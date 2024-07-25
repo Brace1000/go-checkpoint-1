@@ -1,6 +1,6 @@
 package main
 
-func split(s string) []string {
+func Split(s string) []string {
 	strslice := []string{}
 	result := ""
 
