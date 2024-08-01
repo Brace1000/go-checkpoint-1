@@ -51,3 +51,49 @@ func printString(s string) {
 		z01.PrintRune(ch)
 	}
 }
+
+// package main
+
+// import (
+// 	"os"
+
+// 	"github.com/01-edu/z01"
+// )
+
+// func main() {
+// 	if len(os.Args) != 2 {
+// 		return
+// 	}
+// 	word := ""
+// 	arrstr := []string{}
+// 	s := os.Args[1]
+
+// 	for _, ch := range s {
+// 		if ch == ' ' {
+// 			if word == " " {
+// 				continue
+// 			} else {
+// 				arrstr = append(arrstr, word)
+// 				word = ""
+// 			}
+// 		} else {
+// 			word += string(ch)
+// 		}
+// 	}
+// 	if word != "" {
+// 		arrstr = append(arrstr, word)
+// 	}
+// 	for i, val := range arrstr {
+// 		printString(val)
+// 		if i < len(arrstr)-1 {
+// 			printString("   ")
+// 		}
+// 	}
+// 	z01.PrintRune('\n')
+// }
+
+// func printString(s string) {
+// 	for _, ch := range s {
+// 		z01.PrintRune(ch)
+// 	}
+// }

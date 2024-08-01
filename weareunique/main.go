@@ -2,14 +2,12 @@ package main
 
 import "fmt"
 
-func main() {
-	result := Unique("foo", "boo")
-	fmt.Printf("The string has %d unique characters.\n", result)
-}
-
-func Unique(s1, s2 string) int {
+func WeAreUnique(s1, s2 string) int {
 	uniquechars := make(map[rune]int) // map to store the count of the characters
 
+	if s1 == "" && s2 == "" {
+		return -1
+	}
 	for _, char := range s1 {
 		uniquechars[char]++
 	}
@@ -23,4 +21,10 @@ func Unique(s1, s2 string) int {
 		}
 	}
 	return uniquecount
+}
+
+func main() {
+	fmt.Println(WeAreUnique("foo", "boo"))
+	fmt.Println(WeAreUnique("", ""))
+	fmt.Println(WeAreUnique("abc", "def"))
 }
