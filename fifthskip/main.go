@@ -50,20 +50,18 @@ func FifthAndSkip(str string) string {
 		return "\n"
 	}
 	if len(str) < 5 {
-		return "Invalid Input\n"
+		return "invalid\n"
 	}
-
 	result := make([]byte, 0)
 	count := 0
 	chunk := 0
-
 	for i := 0; i < len(str); i++ {
 		if str[i] == ' ' {
 			continue
 		}
 		if count < 5 {
 			result = append(result, str[i])
-			count++
+			chunk++
 		} else {
 			count = 0
 			chunk++
@@ -71,10 +69,9 @@ func FifthAndSkip(str string) string {
 				result = append(result, ' ')
 			}
 			result = append(result, str[i])
-			count++
+			chunk++
 		}
 	}
-
 	return string(result) + "\n"
 }
 
