@@ -1,20 +1,27 @@
 package main
 
-import "fmt"
+import (
+	"github.com/01-edu/z01"
+)
 
 func main() {
 	combinations := ""
 
-	for i := 9; i >= 0; i-- {
-		for j := i - 1; j >= 0; j-- {
-			for k := j - 1; k >= 0; k-- {
-				if len(combinations) > 0 {
-					combinations += ", "
+	for i := '9'; i >= '0'; i-- {
+		for j := i - 1; j >= '0'; j-- {
+			for k := j - 1; k >= '0'; k-- {
+				z01.PrintRune(i)
+				z01.PrintRune(j)
+				z01.PrintRune(k)
+				if i != '2' || k != '1' || j != '0' {
+					z01.PrintRune(' ')
+					z01.PrintRune(',')
 				}
-				combinations += string('0'+i) + string('0'+j) + string('0'+k)
 			}
 		}
 	}
 
-	fmt.Println(combinations)
+	for _, ch := range combinations {
+		z01.PrintRune(ch)
+	}
 }
