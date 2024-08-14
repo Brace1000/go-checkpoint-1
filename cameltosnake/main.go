@@ -56,7 +56,7 @@ func CamelToSnakeCase(s string) string {
 		if s[i] < 'A' || s[i] > 'Z' && s[i] < 'a' || s[i] > 'z' {
 			return s
 		}
-		if i > 0 && s[i-1] >= 'A' && s[i-1] <= 'Z' && s[i] >= 'A' && s[i] <= 'Z' {
+		if i > 0 && s[i-1] >= 'A' && s[i-1] <= 'Z' && s[1] >= 'A' && s[i] <= 'Z' {
 			return s
 		}
 	}
