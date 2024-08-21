@@ -1,56 +1,30 @@
-// package main
-
-// import "fmt"
-
-// func WeAreUnique(s1, s2 string) int {
-// 	uniquechars := make(map[rune]int) // map to store the count of the characters
-
-// 	if s1 == "" && s2 == "" {
-// 		return -1
-// 	}
-// 	for _, char := range s1 {
-// 		uniquechars[char]++
-// 	}
-// 	for _, char := range s2 {
-// 		uniquechars[char]++
-// 	}
-// 	uniquecount := 0
-// 	for _, val := range uniquechars {
-// 		if val == 1 {
-// 			uniquecount++
-// 		}
-// 	}
-// 	return uniquecount
-// }
-
-//	func main() {
-//		fmt.Println(WeAreUnique("foo", "boo"))
-//		fmt.Println(WeAreUnique("", ""))
-//		fmt.Println(WeAreUnique("abc", "def"))
-//	}
 package main
 
-import "fmt"
 
-func WeAreUnique(s1, s2 string) int {
-	uniquechars := make(map[rune]int)
-	for _, char := range s1 {
-		uniquechars[char]++
+func WeAreUnique(str1, str2 string) int {
+	if str1 == "" && str2 == "" {
+		return -1
 	}
-	for _, char := range s2 {
-		uniquechars[char]++
+	map1 := make(map[rune]bool)
+	map2 := make(map[rune]bool)
+
+	for _, char := range str1 {
+		map1[char] = true
 	}
-	uniwuecount := 0
-	for _, val := range uniquechars {
-		if val == 1 {
-			uniwuecount++
+	for _, char := range str2 {
+		map2[char] = true
+	}
+	uniquecount := 0
+	for char := range map1 {
+		if !map2[char] {
+			uniquecount++
 		}
 	}
-	return uniwuecount
+	for char := range map2 {
+		if !map1[char] {
+			uniquecount++
+		}
+	}
+	return uniquecount
 }
 
-func main() {
-	fmt.Println(WeAreUnique("foo", "boo"))
-	fmt.Println(WeAreUnique("", ""))
-	fmt.Println(WeAreUnique("abc", "def"))
-}
