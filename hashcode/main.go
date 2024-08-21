@@ -53,7 +53,7 @@ func HashCode(dec string) string {
 	size := len(dec)
 	hashed := make([]rune, size)
 	for i, char := range dec {
-		newchar := (int(char) + size) % 126
+		newchar := (int(char) + size) % 127
 		if newchar < 33 {
 			newchar += 33
 		}
