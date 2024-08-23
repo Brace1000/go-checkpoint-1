@@ -1,20 +1,9 @@
 package main
 
-import "fmt"
-
-func PrintIfNot(str string) string {
-	if len(str)== 0 {
+func PrintIfNot(arg string) string {
+	if len(arg) >= 3 {
+		return "Invalid Input\n"
+	} else {
 		return "G\n"
-	}else if len(str) < 3 {
-		return "G\n"
-	}else{
-		return "invalid input\n"
 	}
-
-}
-func main() {
-	fmt.Print(PrintIfNot("abcdefz"))
-	fmt.Print(PrintIfNot("abc"))
-	fmt.Print(PrintIfNot(""))
-	fmt.Print(PrintIfNot("14"))
 }

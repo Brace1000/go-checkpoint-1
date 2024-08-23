@@ -1,14 +1,11 @@
 package main
 
 import (
-	//"fmt"
 	"os"
-
-	"github.com/01-edu/z01"
 )
 
 func main() {
-	if len(os.Args) != 2{
+	if len(os.Args) != 2 {
 		return
 	}
 	args := os.Args[1]
@@ -22,24 +19,23 @@ func main() {
 			os.Stdout.WriteString(slc[i])
 		}
 	}
-	z01.PrintRune('\n')
+	os.Stdout.WriteString("\n")
 }
 
 func split(s string) []string {
 	strslice := []string{}
 	result := ""
 
-		for i := 0; i < len(s); i++ {
-			if s[i] != ' ' {
-				result += string(s[i])
-			} else if s[i] == ' ' && result != "" {
-				strslice = append(strslice, result)
-				result = ""
-			}
-		}
-		if result != "" {
+	for i := 0; i < len(s); i++ {
+		if s[i] != ' ' {
+			result += string(s[i])
+		} else if s[i] == ' ' && result != "" {
 			strslice = append(strslice, result)
+			result = ""
 		}
-		return strslice
 	}
-
+	if result != "" {
+		strslice = append(strslice, result)
+	}
+	return strslice
+}
