@@ -1,54 +1,10 @@
-// // package main
 
-// // import (
-// // 	"fmt"
-// // )
-
-// // func HashCode(dec string) string {
-// // 	size := len(dec)
-// // 	hashed := make([]rune, size)
-// // 	for i, char := range dec {
-// // 		newChar := (int(char) + size) % 127
-// // 		if newChar < 33 { // Ensure the result falls within the printable ASCII range
-// // 			newChar += 33
-// // 		}
-// // 		hashed[i] = rune(newChar)
-// // 	}
-// // 	return string(hashed)
-// // }
-
-// //	func main() {
-// //		fmt.Println(HashCode("A"))           // B
-// //		fmt.Println(HashCode("AB"))          // CD
-// //		fmt.Println(HashCode("BAC"))         // EDF
-// //		fmt.Println(HashCode("Hello World")) // Spwwz+bz}wo
-// //	}
-// package main
-
-// import "fmt"
-
-// func HashCode(dec string) string {
-// 	size := len(dec)
-// 	hashed := make([]rune, size)
-// 	for i, ch := range dec {
-// 		newchar := (int(ch) + size) % 126
-// 		if newchar < 33 {
-// 			newchar += 33
-// 		}
-// 		hashed[i] = rune(newchar)
-// 	}
-
-// 	return string(hashed)
-// }
-
-//	func main() {
-//		fmt.Println(HashCode("A"))           // B
-//		fmt.Println(HashCode("AB"))          // CD
-//		fmt.Println(HashCode("BAC"))         // EDF
-//		fmt.Println(HashCode("Hello World")) // Spwwz+bz}wo
-//	}
 package main
 
+import(
+"github.com/01-edu/go-tests/lib/challenge"
+"github.com/01-edu/go-tests/solutions"
+)
 func HashCode(dec string) string {
 	size := len(dec)
 	hashed := make([]rune, size)
@@ -60,4 +16,10 @@ func HashCode(dec string) string {
 		hashed[i] = rune(newchar)
 	}
 	return string(hashed)
+}
+func main() {
+	table := []string{"Z", "Hi!", "BB198365", "sabito", "14 Avril 1912", "zyx987bca", "		pool-2020", "965truma747", " Mercedes-AMG GT"}
+	for _, s := range table {
+		challenge.Function("HashCode", HashCode, solutions.HashCode, s)
+	}
 }

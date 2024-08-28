@@ -1,7 +1,11 @@
 package main
 
 import (
-	"fmt"
+	
+
+	"github.com/01-edu/go-tests/lib/challenge"
+	"github.com/01-edu/go-tests/lib/random"
+	"github.com/01-edu/go-tests/solutions"
 )
 
 func Itoa(n int) string {
@@ -21,10 +25,8 @@ func Itoa(n int) string {
 	}
 	return sign + str
 }
-
 func main() {
-	fmt.Println(Itoa(12345))
-	fmt.Println(Itoa(0))
-	fmt.Println(Itoa(-1234))
-	fmt.Println(Itoa(987654321))
+	for i := 0; i < 50; i++ {
+		challenge.Function("Itoa", Itoa, solutions.Itoa, random.Int())
+	}
 }

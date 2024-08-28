@@ -1,6 +1,9 @@
 package main
 
-import "fmt"
+import (
+    "github.com/01-edu/go-tests/lib/challenge"
+	"github.com/01-edu/go-tests/solutions"
+)
 
 func FishAndChips(n int) string {
     if n < 0 {
@@ -18,7 +21,9 @@ func FishAndChips(n int) string {
     return "error: non divisible"
 }
 func main() {
-	fmt.Println(FishAndChips(4))
-	fmt.Println(FishAndChips(9))
-	fmt.Println(FishAndChips(6))
+	args := []int{20, 15, -125, 10, 5, 4, -9, 9, 24, 0, -85, 6, 11}
+
+	for i := 0; i < len(args); i++ {
+		challenge.Function("FishAndChips", FishAndChips, solutions.FishAndChips, args[i])
+	}
 }

@@ -1,4 +1,7 @@
 package main
+import(
+"github.com/01-edu/go-tests/lib/challenge"
+"github.com/01-edu/go-tests/solutions")
 
 func containOnlyAlphabet(str string) bool {
 	for _, c := range str {
@@ -29,4 +32,28 @@ func CamelToSnakeCase(s string) string {
 		}
 	}
 	return result
+}
+func main() {
+	args := []string{
+		"CamelCase",
+		"camelCase",
+		"HelloWorld",
+		"132",
+		" ",
+		"",
+		"A",
+		"abcs",
+		"AbC",
+		"AbCEf",
+		"abcAree",
+		"ahe1Abde",
+		"tesTing1",
+		"SOME_VARIABLE",
+		"ASuperLonGVariableName",
+		"thisIsaTestOfCamelCase",
+		"aA",
+	}
+	for _, arg := range args {
+		challenge.Function("CamelToSnakeCase", CamelToSnakeCase, solutions.CamelToSnakeCase, arg)
+	}
 }

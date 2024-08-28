@@ -2,6 +2,7 @@ package main
 
 import (
 	"github.com/01-edu/z01"
+	"github.com/01-edu/go-tests/lib/challenge"
 )
 
 func main() {
@@ -19,9 +20,13 @@ func main() {
 				}
 			}
 		}
+		for _, ch := range combinations {
+			z01.PrintRune(ch)
+		}
+	   z01.PrintRune('\n')
 	}
 
-	for _, ch := range combinations {
-		z01.PrintRune(ch)
-	}
+	
+
+	challenge.Program("printrevcomb")
 }
